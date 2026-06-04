@@ -1,0 +1,21 @@
+# Virtual Environment
+env/
+
+# Environment Variables
+.env
+
+# Database
+db.sqlite3
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# Static Files
+staticfiles/
+
+# Media Uploads
+media/
