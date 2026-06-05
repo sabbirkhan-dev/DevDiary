@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="padding: 20px 0;">
+    <h1 class="display-4">About DevDiary</h1>
+    <p class="lead text-muted">An open journal for programming, technology, and coding journeys.</p>
+    <hr>
+    
+    <div class="mt-4">
+        <h3>Our Mission</h3>
+        <p>
+            The core mission of DevDiary is to break down complex web development and programming concepts into simple, easy-to-understand articles. 
+            Whether you are a beginner writing your first line of code or an experienced developer looking to catch up with new technologies, this blog is built for you.
+        </p>
+    </div>
+
+    <div class="mt-4">
+        <h3>Who Am I?</h3>
+        <p>
+            I am a passionate software developer who loves to explore new technologies. 
+            Besides writing code, I enjoy sharing my learning experiences and solutions to everyday programming bugs through this blog.
+        </p>
+    </div>
+
+    <div class="mt-5">
+        <a href="{% url 'home' %}" class="btn btn-primary">
+            Go to Homepage
+        </a>
+    </div>
+</div>
+{% endblock %}

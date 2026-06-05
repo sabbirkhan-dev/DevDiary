@@ -1,21 +1,48 @@
 # Virtual Environment
 env/
+venv/
+ENV/
+.venv/
 
 # Environment Variables
 .env
+.env.*
 
 # Database
 db.sqlite3
+*.sqlite3
 
 # Python Cache
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 
-# VS Code
+# Distribution / Packaging
+build/
+dist/
+*.egg-info/
+
+# Logs
+*.log
+
+# VS Code & IDE
 .vscode/
+.idea/
 
-# Static Files
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Static & Media Files
 staticfiles/
-
-# Media Uploads
 media/
+
+# Pytest
+.pytest_cache/
+
+# MyPy
+.mypy_cache/
+
+# Coverage
+.coverage
+htmlcov/

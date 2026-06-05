@@ -1,9 +1,14 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
+
 {% block content %}
+    <h1>{{ post.title }}</h1>
+    <p>{{ post.content }}</p>
+    
+    <hr>
+    <p>Author: {{ post.author.username }}</p>
 
-<h1>{{ post.title }}</h1>
-<P>{{ Post.content }}</P>
-<p>{{ post.create_at }}</p>
-
-<a href="/">Back to Home</a>
-{% endblock  %}
+    {% if user == post.author %}
+        <a href="{% url 'update_post' post.id %}" class="btn btn-sm btn-primary">Edit</a>
+        <a href="{% url 'delete_post' post.id %}" class="btn btn-sm btn-danger">Delete</a>
+    {% endif %}
+{% endblock %}

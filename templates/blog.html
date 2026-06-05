@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="padding: 20px 0;">
+    <h1 class="display-4">DevDiary Blog Topics</h1>
+    <p class="lead text-muted">Explore and learn based on your favorite categories.</p>
+    <hr>
+
+    <div class="row mt-4">
+        <div class="col-md-4" style="margin-bottom: 20px;">
+            <div style="border: 1px solid #ddd; padding: 20px; border-radius: 8px; background-color: #f9f9f9;">
+                <h3>Python & Django</h3>
+                <p class="text-muted">Deep dive into dynamic web development and robust backend architectures.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4" style="margin-bottom: 20px;">
+            <div style="border: 1px solid #ddd; padding: 20px; border-radius: 8px; background-color: #f9f9f9;">
+                <h3>Frontend Design</h3>
+                <p class="text-muted">Crafting beautiful user interfaces using HTML, CSS, Bootstrap, and JavaScript.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4" style="margin-bottom: 20px;">
+            <div style="border: 1px solid #ddd; padding: 20px; border-radius: 8px; background-color: #f9f9f9;">
+                <h3>Tips & Tricks</h3>
+                <p class="text-muted">Quick hacks to boost your coding speed and fix frustrating bugs easily.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="{% url 'home' %}" class="btn btn-success">
+            View All Recent Posts
+        </a>
+    </div>
+</div>
+{% endblock %}

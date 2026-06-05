@@ -2,17 +2,103 @@
 {% block content %}
 <h1>DevDiary Blog</h1>
 
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+    <a href="{% url 'create_post' %}" class='btn btn-success' >
+        Create New Post
+    </a>
+
+    <form method="GET" class="d-flex col-12 col-md-4 mt-2 mt-md-0 p-0">
+        <div class="input-group">
+            <input
+                type="text"
+                name="q"
+                class="form-control"
+                placeholder="Search posts..."
+                value="{{ request.GET.q|default:'' }}"
+            >
+            <button class="btn btn-primary" type="submit">
+                Search
+            </button>
+        </div>
+    </form>
+</div>
+
+<hr>
+
 {% for post in posts %}
-    <article>
-        <h2>
-            <a href="{% url 'post_detail' post.id %}">
-                {{ post.title }}
-            </a>
-        </h2>
-        <h2>{{ post.title }}</h2>
-        <p>{{ post.content }}</p>
-        <small>{{ post.created_at }}</small>
-    </article>
+    <div class="card mb-3 shadow-sm">
+        <div class="card-body">
+            <h2>
+                <a href="{% url 'post_detail' post.id %}">
+                    {{ post.title }}
+                </a>
+            </h2>
+            {% if post.image %}
+                <div class="text-left my-3">
+                    <img 
+                        src="{{ post.image.url }}" 
+                        alt="{{ post.title }}"
+                        class="img-fluid rounded shadow-sm"
+                        style="max-width: 300px; height: auto; border: 1px solid #ddd;" 
+                    >
+                    </div>
+            {% endif %}
+            <p class="text-muted">{{ post.content|truncatewords:20 }}</p>
+            
+            <small class="text-secondary d-block mb-1">Author: {{ post.author.username }}</small>
+            <small class="text-secondary d-block mb-3">Published: {{ post.created_at }}</small>
+            
+            {% if user == post.author %}
+                <a href="{% url 'update_post' post.id %}" class='btn btn-warning btn-sm mb-3'>
+                    Edit
+                </a>
+                <a href="{% url 'delete_post' post.id %}" class='btn btn-danger btn-sm mb-3'>
+                    Delete
+                </a>
+            {% endif %}
+        </div> 
+    </div> 
+{% empty %}
+    <div class="alert alert-info text-center">
+        No posts matches your search or no posts available.
+    </div>
 {% endfor %}
+
+{% if posts.has_other_pages %}
+<nav aria-label="Page navigation" class="mt-4">
+    <ul class="pagination justify-content-center">
+        
+        <!-- Previous button -->
+        {% if posts.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?{% if request.GET.q %}q={{ request.GET.q }}&{% endif %}page={{ posts.previous_page_number }}">Previous</a>
+            </li>
+        {% else %}
+            <li class="page-item disabled"><span class="page-link">Previous</span></li>
+        {% endif %}
+
+        <!-- here is page number -->
+        {% for num in posts.paginator.page_range %}
+            {% if posts.number == num %}
+                <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+            {% elif num > posts.number|add:'-3' and num < posts.number|add:'3' %}
+                <li class="page-item">
+                    <a class="page-link" href="?{% if request.GET.q %}q={{ request.GET.q }}&{% endif %}page={{ num }}">{{ num }}</a>
+                </li>
+            {% endif %}
+        {% endfor %}
+
+        <!-- Next button -->
+        {% if posts.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?{% if request.GET.q %}q={{ request.GET.q }}&{% endif %}page={{ posts.next_page_number }}">Next</a>
+            </li>
+        {% else %}
+            <li class="page-item disabled"><span class="page-link">Next</span></li>
+        {% endif %}
+
+    </ul>
+</nav>
+{% endif %}
 
 {% endblock %}
