@@ -1,12 +1,11 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
-from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.core.paginator import Paginator
 from .models import Post
-from .forms import PostForm
+from .forms import PostForm, RegisterForm
 # Create your views here.
 def home(request):
     posts = Post.objects.all().order_by('-created_at')
@@ -16,23 +15,24 @@ def home(request):
                 Q(title__icontains=query) | Q(content__icontains=query)
             )
 
-    paginator = Paginator(posts, 2)
+    paginator = Paginator(posts, 4)
     page_num = request.GET.get('page')
     posts = paginator.get_page(page_num)
 
     return render(request, 'home.html', {'posts': posts})
 
-# Register View
+# Register user
 def register_user(request):
     if request.method == 'POST':
-        form = UserCreationForm(request.POST)
+        form = RegisterForm(request.POST)
 
         if form.is_valid():
             user = form.save()
             login(request, user)
+            messages.success(request, "Account created successfully!")
             return redirect('home')
     else:
-        form = UserCreationForm()
+        form = RegisterForm()
 
     return render(request, 'register.html', {'form': form})
 

@@ -130,5 +130,13 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
+# Static files configuration
 STATIC_URL = 'static/'
+
+# Add this line to tell Django where to look for static files in development
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',
+]
+
+# This is where collectstatic will gather files for production
 STATIC_ROOT = BASE_DIR / 'staticfiles'
